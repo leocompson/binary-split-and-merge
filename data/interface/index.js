@@ -113,6 +113,8 @@ var config  = {
         config.drop.chunks.value = config.storage.read("drop.chunks") !== undefined ? config.storage.read("drop.chunks") : 2;
         config.drop.type.selectedIndex = config.storage.read("drop.type") !== undefined ? config.storage.read("drop.type") : 402;
         config.drop.extension.selectedIndex = config.storage.read("drop.extension") !== undefined ? config.storage.read("drop.extension") : 402;
+        /*  */
+        config.update.active();
       }
     }
   },
@@ -339,6 +341,7 @@ var config  = {
       /*  */
       document.documentElement.setAttribute("theme", attribute);
       config.storage.write("theme", attribute);
+      config.update.active();
     }, false);
     /*  */
     config.storage.load(config.app.start);
@@ -397,6 +400,7 @@ var config  = {
         e.disabled = true;
         e.closest("td").style.opacity = "0.50";
         e.closest("td").style.fontWeight = "normal";
+        e.closest("td").style.pointerEvents = "none";
         e.closest("td").style.cursor = "not-allowed";
         e.closest("td").style.backgroundColor = attribute === "dark" ? "#333333" : "#ffffff";
       });
@@ -411,6 +415,7 @@ var config  = {
         e.closest("td").style.opacity = "1.00";
         e.closest("td").style.cursor = "default";
         e.closest("td").style.fontWeight = "600";
+        e.closest("td").style.pointerEvents = "unset";
         e.closest("td").style.backgroundColor = attribute === "dark" ? "#272727" : "#f5f5f5";
       });
       /*  */
@@ -424,6 +429,7 @@ var config  = {
         e.closest("td").style.opacity = "1.00";
         e.closest("td").style.cursor = "default";
         e.closest("td").style.fontWeight = "600";
+        e.closest("td").style.pointerEvents = "unset";
         e.closest("td").style.backgroundColor = attribute === "dark" ? "#272727" : "#f5f5f5";
       });
     }
@@ -443,8 +449,10 @@ var config  = {
       const url = URL.createObjectURL(blob);
       /*  */
       chrome.downloads.download({"url": url, "filename": "merged" + extension}, function () {
-        URL.revokeObjectURL(url);
-        config.merge.element.removeAttribute("state");
+        window.setTimeout(function () {
+          config.merge.element.removeAttribute("state");
+          URL.revokeObjectURL(url);
+        }, 300);
       });
     },
     "split": async function () {
@@ -469,9 +477,11 @@ var config  = {
             const url = URL.createObjectURL(blob);
             /*  */
             chrome.downloads.download({"url": url, "filename": filename}, function () {
-              URL.revokeObjectURL(url);
-              window.setTimeout(resolve, 300);
-              config.split.element.removeAttribute("state");
+              window.setTimeout(function () {
+                config.split.element.removeAttribute("state");
+                URL.revokeObjectURL(url);
+                resolve();
+              }, 300);
             });
           });
         }
@@ -496,6 +506,7 @@ var config  = {
           config[config.drop.files.length === 1 ? "split" : "merge"].element.setAttribute("state", "loading");
           actions.setAttribute("role", config.drop.files.length === 1 ? "split" : "merge");
           config[config.drop.files.length === 1 ? "split" : "merge"].buffers = [];
+          document.querySelector("#fileio").style.pointerEvents = "none";
           document.querySelector("#fileio").style.cursor = "not-allowed";
           document.querySelector("#fileio").style.opacity = "0.75";
           target.disabled = true;
@@ -518,6 +529,7 @@ var config  = {
           target.disabled = false;
           document.querySelector("#fileio").style.opacity = "1.00";
           document.querySelector("#fileio").style.cursor = "default";
+          document.querySelector("#fileio").style.pointerEvents = "unset";
           config[config.drop.files.length === 1 ? "split" : "merge"].element.removeAttribute("state");
         }
       }
