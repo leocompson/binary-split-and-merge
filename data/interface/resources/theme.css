@@ -1,5 +1,17 @@
 html[theme="dark"] {
+  --accent: #555;
+  --ink: #e7e7e7;
+  --tint: #e7e7e7;
   color-scheme: dark;
+}
+
+html[theme="dark"][fontcolor="charcoal"] {
+  --accent: #444444;
+}
+
+html[theme="dark"][fontcolor="blue"] {
+  --tint: #7da4f0;
+  --accent: #517edd;
 }
 
 html[theme="dark"] body,
@@ -7,22 +19,27 @@ html[theme="dark"] .actions {
   background-color: #333333;
 }
 
-html[theme="dark"] .toolbar table tr td:hover {
+html[theme="dark"] .toolbar span:hover,
+html[theme="dark"] #backbutton:hover,
+html[theme="dark"] #reloadbutton:hover {
   background-color: rgb(255 255 255 / 5%);
 }
 
 html[theme="dark"] .fileio-td,
 html[theme="dark"] .actions .separator,
 html[theme="dark"] .actions table tr td select,
-html[theme="dark"] .actions table tr td input[type='number'] {
+html[theme="dark"] .actions table tr td input[type='number'],
+html[theme="dark"] .actions table tr td input[type='text'] {
   background-color: #272727;
 }
 
+html[theme="dark"] .toolbar,
 html[theme="dark"] .fileio,
 html[theme="dark"] .actions,
 html[theme="dark"] .actions table tr td,
 html[theme="dark"] .actions table tr td select,
-html[theme="dark"] .actions table tr td input[type='number'] {
+html[theme="dark"] .actions table tr td input[type='number'],
+html[theme="dark"] .actions table tr td input[type='text'] {
   border-color: rgb(255 255 255 / 15%);
 }
 
@@ -37,6 +54,59 @@ html[theme="dark"] .actions table tr td label {
   color: #e7e7e7;
 }
 
-html[theme="dark"] .toolbar table tr td svg {
+html[theme="dark"] .toolbar span svg,
+html[theme="dark"] #backbutton svg,
+html[theme="dark"] #reloadbutton svg {
   fill: #e7e7e7;
+}
+
+/*
+  Dark legs for the file list, outline line and settings view
+*/
+html[theme="dark"] .filelist,
+html[theme="dark"] .settings {
+  background-color: #333333;
+}
+
+html[theme="dark"] .settingshead {
+  background-color: #333333;
+}
+
+html[theme="dark"] .filelist-head,
+html[theme="dark"] .settings table tr td.section {
+  background-color: #272727;
+}
+
+html[theme="dark"] .filelist,
+html[theme="dark"] .filelist-head,
+html[theme="dark"] .fl-row,
+html[theme="dark"] .outline,
+html[theme="dark"] .settings .status,
+html[theme="dark"] .settings table tr td {
+  border-color: rgb(255 255 255 / 15%);
+}
+
+html[theme="dark"] .filelist-head #filecount,
+html[theme="dark"] .filelist-actions button,
+html[theme="dark"] .fl-row .fl-name,
+html[theme="dark"] .fl-row .fl-remove,
+html[theme="dark"] .status,
+html[theme="dark"] .settings table tr td.section,
+html[theme="dark"] .settings table tr td.data {
+  color: #e7e7e7;
+}
+
+html[theme="dark"] .fl-row .fl-remove {
+  background-color: rgb(255 255 255 / 10%);
+}
+
+html[theme="dark"] .fl-row .fl-size,
+html[theme="dark"] .fl-empty {
+  color: #aaaaaa;
+}
+
+html[theme="dark"] .settings table tr td.input select,
+html[theme="dark"] .settings table tr td.input input[type='text'] {
+  background-color: #272727;
+  border-color: rgb(255 255 255 / 15%);
 }

@@ -1,3 +1,27 @@
+/*
+  Main text color lives in one variable so the font color setting can swap it;
+  Grey matches the icon color, Charcoal is the stronger look, Blue keeps the
+  classic blue accent; --tint is the accent-colored text (control values,
+  preview line) so it can follow Blue without breaking dark mode
+*/
+:root {
+  --ink: #555;
+  --tint: #555;
+  --accent: #555;
+}
+
+html[fontcolor="charcoal"] {
+  --ink: #333;
+  --tint: #333;
+  --accent: #333;
+}
+
+html[fontcolor="blue"] {
+  --ink: #333;
+  --tint: #5985de;
+  --accent: #517edd;
+}
+
 body {
   gap: 10px;
   margin: 0;
@@ -9,57 +33,67 @@ body {
   overflow: hidden;
   flex-flow: column;
   align-items: center;
-  font-family: monospace;
-  justify-content: space-between;
+  font-family: system-ui, sans-serif;
+  justify-content: flex-start;
 }
 
 .toolbar {
   top: 0;
-  right: 0;
+  left: 0;
+  flex: none;
   z-index: 11;
+  width: 100%;
+  display: flex;
   position: fixed;
+  align-items: center;
+  box-sizing: border-box;
+  justify-content: flex-end;
 }
 
-.toolbar table {
-  border-spacing: 0;
-  table-layout: fixed;
-}
-
-.toolbar table tr td {
-  padding: 0;
+.toolbar span {
   width: 42px;
-  color: #333;
-  height: 42px;
-  font-size: 13px;
+  color: var(--ink);
+  height: 38px;
+  display: flex;
   cursor: pointer;
   user-select: none;
-  text-align: center;
-  font-family: monospace;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, sans-serif;
 }
 
-.toolbar table tr td:hover {
-  background-color: rgba(0,0,0,0.05);
+.toolbar span:hover {
+  background-color: rgba(0, 0, 0, 0.05);
 }
 
-.toolbar table tr td svg {
+.toolbar span svg {
   fill: #555;
   pointer-events: none;
-  vertical-align: middle;
 }
 
 .fileio {
+  flex: none;
   width: 100%;
+  display: flex;
   margin: 0 auto;
+  min-height: 128px;
   text-align: center;
   box-sizing: border-box;
-  border-bottom: solid 1px rgba(0,0,0,0.1);
+  flex-direction: column;
+  border-bottom: solid 1px rgba(0, 0, 0, 0.1);
 }
 
 .fileio table {
+  flex: 1;
   border: 0;
   width: 100%;
   height: 100%;
-  border-spacing: 1px 0;
+  border-spacing: 0;
+}
+
+.fileio-td.dragover {
+  outline-offset: -2px;
+  outline: solid 2px #517edd;
 }
 
 .fileio-td {
@@ -67,12 +101,12 @@ body {
   position: relative;
   background-color: #fff;
   background: #fff url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAPYQAAD2EBqD+naQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAIvSURBVHic7d2xLgRRGEfx79oRvRCFjgQVkn0QNJ5EIRGyhda7SDyHUiOhYAsiNqEk66psqGTEdUfO+XWT7Jf8i5NMscVESOJKtQeUNhjEVLO5vNj2rnnJz/u7108lNnVJU3tAcf2V2Twe37Q9e51JJxGxV2BRp0zVHqC6DADOAOAMAM4A4AwAzgDgDADOAOAMAM4A4AwAzgDgDADOAOAMAM4A4AwAzgDgDADOAOAMAM4A4AwAzgDgDADOAOAMAM4A4AwAzgDgDADOAOAMAM4A4AwAzgDgDADOAOAMAM4A4AwAzgDgDADOAOAMAM4A4AwAzgDgDADOAOAMAM4A4CafjTs+Xd7JEQc1xxSRUhM5b7S/i/vIMSywqKqcY3i0c7X98Tz5bNxbjvmUol9nVkE5//AuFiJi4Ve3dEBKefbzs68AOAOAMwA4A4AzADgDgDMAOAOAMwA4A4AzALjJfwEppVFEvqg5poScUi/lvPaD08eIuPvtPfWl2y9PtWb8lcHZylxvPH5ofZji5HDraq/ApE7xFQBnAHAGAGcAcAYAZwBwBgBnAHAGAGcAcAYAZwBwBgBnAHAGAGcAcAYAZwBwBgBnAHAGAGcAcAYAZwBwBgBnAHAGAGcAcAYAZwBwBgBnAHAGAGcAcAYAZwBwBgBnAHAGAGcAcAYAZwBwBgBnAHAGAGcAcAYAZwBwBgBnAHAGAGcAcAYA13z/k3/u/HLUW19abXv2Mt2MSsyRpO54BxisNnYwXujbAAAAAElFTkSuQmCC") no-repeat center center;
-  background-size: 64px;
+  background-size: 32px;
 }
 
 .fileio-td .info, .fileio-td .details {
   left: 0;
-  color: #333;
+  color: var(--ink);
   font-size: 13px;
   overflow: hidden;
   user-select: none;
@@ -80,19 +114,19 @@ body {
   text-align: center;
   white-space: nowrap;
   pointer-events: none;
-  font-family: monospace;
+  font-family: system-ui, sans-serif;
   text-overflow: ellipsis;
 }
 
 .fileio-td .info {
   left: 10px;
-  bottom: 12px;
+  bottom: 10px;
   text-align: left;
 }
 
 .fileio-td .details {
   right: 10px;
-  bottom: 12px;
+  bottom: 10px;
   text-align: right;
   text-indent: 10px;
 }
@@ -100,17 +134,17 @@ body {
 .fileio-td input {
   top: 0;
   border: 0;
-  color: #333;
+  color: var(--ink);
   width: 100%;
   margin: auto;
   padding: 10px;
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
-  min-height: 200px;
-  font-family: monospace;
+  min-height: 128px;
+  font-family: system-ui, sans-serif;
   box-sizing: border-box;
-  height: calc(100vh - 365px);
+  height: 100%;
   background-color: transparent;
 }
 
@@ -119,11 +153,13 @@ body {
 }
 
 .actions {
+  flex: none;
   width: 100%;
   margin: 0 auto;
+  margin-top: auto;
   background-color: #fff;
   box-sizing: border-box;
-  border-top: solid 1px rgba(0,0,0,0.1);
+  border-top: solid 1px rgba(0, 0, 0, 0.1);
 }
 
 .actions table {
@@ -160,11 +196,11 @@ body {
 }
 
 .actions table tr td:nth-child(1) {
-  border-right: solid 1px rgba(0,0,0,0.1);
+  border-right: solid 1px rgba(0, 0, 0, 0.1);
 }
 
 .actions table tr td:nth-child(2) {
-  border-left: solid 1px rgba(0,0,0,0.1);
+  border-left: solid 1px rgba(0, 0, 0, 0.1);
 }
 
 .actions table tr td svg {
@@ -172,24 +208,25 @@ body {
   pointer-events: none;
 }
 
-.actions table tr td select {
+.actions table tr td select,
+.actions table tr td input[type='text'] {
   padding: 0;
   width: 100%;
-  height: 48px;
+  height: 42px;
   outline: none;
-  color: #5985de;
   font-size: 14px;
   cursor: pointer;
   background: #fff;
-  font-weight: 600;
+  color: var(--tint);
   padding-left: 10px;
+  font-weight: normal;
   box-sizing: border-box;
-  font-family: monospace;
-  border: solid 1px rgba(0,0,0,0.1);
+  font-family: system-ui, sans-serif;
+  border: solid 1px rgba(0, 0, 0, 0.1);
 }
 
 .actions table tr td label {
-  color: #333;
+  color: var(--ink);
   padding: 10px 0;
   font-size: 13px;
   max-width: 100%;
@@ -199,7 +236,7 @@ body {
   white-space: nowrap;
   display: inline-block;
   vertical-align: middle;
-  font-family: monospace;
+  font-family: system-ui, sans-serif;
   text-overflow: ellipsis;
 }
 
@@ -208,20 +245,21 @@ body {
   letter-spacing: 1px;
 }
 
+.actions table tr td input[type='text'],
 .actions table tr td input[type='number'] {
   margin: 0;
   padding: 0;
   width: 100%;
-  height: 48px;
+  height: 42px;
   outline: none;
-  color: #5985de;
   font-size: 14px;
   background: #fff;
-  font-weight: 600;
   text-indent: 10px;
-  font-family: monospace;
+  color: var(--tint);
+  font-weight: normal;
+  font-family: system-ui, sans-serif;
   box-sizing: border-box;
-  border: solid 1px rgba(0,0,0,0.1);
+  border: solid 1px rgba(0, 0, 0, 0.1);
 }
 
 .actions table tr td input[type='radio'] {
@@ -229,13 +267,18 @@ body {
   vertical-align: middle;
 }
 
+.actions table tr td input.mode-inactive {
+  opacity: 0.55;
+}
+
 .actions .separator {
   padding: 0;
-  color: #333;
-  height: 48px;
-  font-size: 14px;
+  height: 42px;
+  font-size: 13px;
   font-weight: 600;
   user-select: none;
+  line-height: 42px;
+  color: var(--ink);
   text-align: center;
   letter-spacing: 1px;
   vertical-align: middle;
@@ -252,19 +295,19 @@ body {
 .actions .button div {
   color: #fff;
   margin: auto;
-  height: 48px;
+  height: 42px;
   opacity: 0.95;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 13px;
   overflow: hidden;
   font-weight: 600;
   user-select: none;
-  line-height: 52px;
+  line-height: 42px;
   text-align: center;
   letter-spacing: 1px;
   width: calc(100% - 20px);
-  background-color: #517edd;
   transition: 300ms ease all;
+  background-color: var(--accent);
 }
 
 .actions .button div:hover {
@@ -283,11 +326,397 @@ body {
 }
 
 @media (max-width: 300px) {
-  .toolbar, .fileio-td .info {
+  .fileio-td .info {
     display: none;
   }
 }
 
-html[context="webapp"] .toolbar {
+/*
+  Narrow windows: the two actions columns stack so every field keeps a usable width
+*/
+
+@media (max-width: 600px) {
+  .actions table tr,
+  .actions table tr td {
+    display: block;
+  }
+  /*  */
+  .actions table tr td:nth-child(1) {
+    border-right: 0;
+  }
+  .actions table tr td:nth-child(2) {
+    border-left: 0;
+    border-top: solid 1px rgba(0, 0, 0, 0.1);
+  }
+  /*  */
+  .actions table tr td.separator:nth-child(2) {
+    display: none;
+  }
+  /*  */
+  .actions table tr td div.right {
+    white-space: normal;
+  }
+}
+
+/*
+  Webapp context (page opened outside the addon): extension-only buttons are
+  hidden, the rest of the toolbar stays usable
+*/
+html[context="webapp"] #support,
+html[context="webapp"] #donation {
   display: none;
+}
+
+/*
+  Settings view open: hide the main view and the toolbar, show the settings panel and its back button
+*/
+body.settings-open .toolbar,
+body.settings-open .fileio,
+body.settings-open .scrolldiv {
+  display: none;
+}
+
+.settingshead {
+  top: 0;
+  z-index: 11;
+  height: 38px;
+  display: flex;
+  position: sticky;
+  align-items: center;
+  background-color: #fff;
+  justify-content: space-between;
+}
+
+#backbutton,
+#reloadbutton {
+  width: 42px;
+  height: 38px;
+  display: flex;
+  cursor: pointer;
+  user-select: none;
+  align-items: center;
+  justify-content: center;
+}
+
+#backbutton:hover,
+#reloadbutton:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+#backbutton svg,
+#reloadbutton svg {
+  fill: #555;
+  pointer-events: none;
+}
+
+/*
+  Scroll region below the drop area: the list and actions scroll inside it
+  when the window is short, so the scrollbar never sits next to the drop area
+*/
+.scrolldiv {
+  gap: 10px;
+  width: 100%;
+  display: flex;
+  flex: 1 1 auto;
+  margin: 0 auto;
+  overflow-y: auto;
+  flex-flow: column;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/*
+  File list between the drop area and the actions
+*/
+.filelist {
+  border: 0;
+  width: 100%;
+  flex: 1 1 auto;
+  margin: 0 auto;
+  overflow-y: auto;
+  min-height: 100px;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  background-color: #fff;
+  border-bottom: solid 1px rgba(0, 0, 0, 0.1);
+}
+
+.filelist[hidden] {
+  display: none;
+}
+
+.filelist-head {
+  top: 0;
+  gap: 8px;
+  z-index: 2;
+  padding: 10px;
+  display: flex;
+  position: sticky;
+  align-items: center;
+  background-color: #f5f5f5;
+  justify-content: space-between;
+}
+
+.filelist-head #filecount {
+  color: var(--ink);
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.filelist-actions {
+  gap: 6px;
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.filelist-actions button {
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 4px 8px;
+  border-radius: 2px;
+  font-weight: normal;
+  letter-spacing: 0.5px;
+  background-color: var(--accent);
+  font-family: system-ui, sans-serif;
+}
+
+.filelist-actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background-color: var(--accent);
+}
+
+.filelist-actions button[hidden] {
+  display: none;
+}
+
+.filelist-actions[hidden] {
+  display: none;
+}
+
+.fl-row {
+  gap: 10px;
+  display: flex;
+  padding: 7px 10px;
+  align-items: center;
+  border-bottom: solid 1px rgba(0, 0, 0, 0.06);
+}
+
+.fl-row .fl-name {
+  color: var(--ink);
+  flex: 1 1 auto;
+  overflow: hidden;
+  font-size: 13px;
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.fl-row .fl-size {
+  color: #666;
+  flex: none;
+  font-size: 13px;
+  min-width: 70px;
+  text-align: right;
+}
+
+.fl-row .fl-remove {
+  border: 0;
+  cursor: pointer;
+  font-size: 11px;
+  padding: 1px 7px;
+  color: var(--ink);
+  border-radius: 2px;
+  background-color: rgba(0, 0, 0, 0.06);
+  font-family: system-ui, sans-serif;
+}
+
+.fl-row .fl-remove:hover {
+  background-color: rgba(0, 0, 0, 0.14);
+}
+
+.fl-empty {
+  color: #777;
+  padding: 10px;
+  font-size: 13px;
+}
+
+/*
+  Live preview and status share one line under the actions table
+*/
+
+.outline {
+  gap: 10px;
+  flex: none;
+  display: flex;
+  padding: 10px;
+  align-items: center;
+  border-top: solid 1px rgba(0, 0, 0, 0.1);
+}
+
+.outline[hidden] {
+  display: none;
+}
+
+.outline .preview,
+.outline .status {
+  flex: 1 1 auto;
+  color: var(--ink);
+  overflow: hidden;
+  font-size: 13px;
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.outline .preview {
+  gap: 5px;
+  display: flex;
+  font-size: 13px;
+  color: var(--tint);
+  font-weight: 600;
+  align-items: center;
+}
+
+.outline .preview svg {
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+
+.outline .preview span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.outline .status {
+  font-weight: 600;
+  text-align: right;
+}
+
+.outline .preview[hidden],
+.outline .status:empty {
+  display: none;
+}
+
+.settings .status {
+  color: var(--ink);
+  font-size: 13px;
+  overflow: hidden;
+  min-height: 15px;
+  padding: 8px 10px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-top: solid 1px rgba(0, 0, 0, 0.1);
+}
+
+/*
+  Settings view (gear button in the toolbar swaps it with the main view)
+*/
+
+.settings {
+  width: 100%;
+  flex: 1 1 auto;
+  display: flex;
+  margin: 0 auto;
+  overflow: hidden;
+  flex-flow: column;
+  box-sizing: border-box;
+  background-color: #fff;
+  border-top: solid 1px rgba(0, 0, 0, 0.1);
+}
+
+.settings[hidden] {
+  display: none;
+}
+
+/*
+  Scroll region below the pinned head: the settings table scrolls, the back
+  and reload buttons stay visible and the scrollbar never covers them
+*/
+.settingsbody {
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+.settings table {
+  border: 0;
+  padding: 0;
+  width: 100%;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.settings table tr td {
+  padding: 10px;
+  vertical-align: middle;
+  border-bottom: solid 1px rgba(0, 0, 0, 0.05);
+}
+
+.settings table tr td.section {
+  height: 32px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 1px;
+  background-color: whitesmoke;
+}
+
+.settings table tr td.data {
+  width: 38%;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  user-select: none;
+}
+
+.settings table tr td.input {
+  width: 62%;
+  text-align: center;
+}
+
+.settings table tr td.input select,
+.settings table tr td.input input[type='text'] {
+  padding: 0;
+  width: 100%;
+  height: 38px;
+  outline: none;
+  font-size: 13px;
+  cursor: pointer;
+  background: #fff;
+  color: var(--tint);
+  padding-left: 10px;
+  font-weight: normal;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+  border: solid 1px rgba(0, 0, 0, 0.1);
+}
+
+.settings table tr td.input input[type='text'] {
+  cursor: text;
+  font-size: 13px;
+}
+
+.settings table tr td.input .action {
+  color: #fff;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  margin-right: 6px;
+  user-select: none;
+  border-radius: 2px;
+  text-align: center;
+  display: inline-block;
+  letter-spacing: 0.5px;
+  vertical-align: middle;
+  background-color: var(--accent);
+  width: calc(100% / 3 - 30px);
+  font-family: system-ui, sans-serif;
 }
